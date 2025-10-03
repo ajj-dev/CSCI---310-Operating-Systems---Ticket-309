@@ -1,0 +1,28 @@
+# Test authorized_keys file for SSH Key Expiry Manager
+# Contains mix of permanent, expired, and valid keys
+
+# Permanent key - no expiry (should be kept)
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDZzKhG7/c3q+8xVn3pQ8vK5L permanent-user@production
+
+# Expired key - expired in 2023 (should be removed)
+expiry-time="20230101000000" ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCqW8fN9x2pQ5rT3mK old-temp@expired
+
+# Valid key with future expiry - expires Dec 31 2026 (should be kept)
+expiry-time="20261231235959" ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDnH8kL2vX future-temp@valid
+
+# Another permanent key (should be kept)
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDaK9mP4wQ5xR7nT admin@server
+
+# Expired key - expired Oct 1 2025 (should be removed)
+expiry-time="20251001120000" ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDxY2nK contractor@past-project
+
+# Valid key with expiry in Nov 2025 (should be kept based on current date)
+expiry-time="20251115000000" ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDpL5kM short-term@current
+
+# Empty lines should be preserved
+
+# Expired key from 2024 (should be removed)
+expiry-time="20240601000000" ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDmN7pQ old-contractor@finished
+
+# Another permanent deployment key (should be kept)
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDwR8nL5kP deploy-bot@ci-cd
